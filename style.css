@@ -26,14 +26,15 @@ body {
   align-items: start;
 }
 
-/* Left Sticky Profile Card */
+/* Left Sticky Profile Card — Sharp & Angled */
 .profile-card {
   position: sticky;
   top: 36px;
   background: rgba(18, 12, 28, 0.94);
   border: 2px solid #00d4ff;
   border-top: 5px solid #ff1e8a;
-  border-radius: 18px;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
   padding: 28px 22px;
   text-align: center;
   box-shadow: 
@@ -41,11 +42,13 @@ body {
     0 16px 40px rgba(0, 0, 0, 0.75);
 }
 
+/* Sharp Hexagon / Diamond-Cut Avatar Frame */
 .avatar-ring {
   width: 96px;
   height: 96px;
   margin: 0 auto 16px auto;
-  border-radius: 50%;
+  border-radius: 0;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   border: 3px solid #ff1e8a;
   box-shadow: 0 0 18px rgba(255, 30, 138, 0.6), inset 0 0 12px rgba(0, 212, 255, 0.5);
   display: flex;
@@ -79,7 +82,7 @@ body {
   margin-bottom: 22px;
 }
 
-/* Stacked Info Pills */
+/* Sharp Stacked Info Boxes */
 .info-list {
   display: flex;
   flex-direction: column;
@@ -90,7 +93,8 @@ body {
 .info-pill {
   background: rgba(11, 7, 18, 0.9);
   border: 1px solid rgba(0, 212, 255, 0.35);
-  border-radius: 10px;
+  border-left: 3px solid #ff1e8a;
+  border-radius: 0;
   padding: 9px 12px;
   display: flex;
   align-items: baseline;
@@ -113,11 +117,11 @@ body {
   word-break: break-word;
 }
 
-/* Highlighted Current Class Box */
+/* Sharp Highlighted Current Class Box */
 .class-badge {
   background: linear-gradient(135deg, rgba(0, 212, 255, 0.16) 0%, rgba(255, 30, 138, 0.16) 100%);
   border: 1.5px solid #9eff00;
-  border-radius: 12px;
+  border-radius: 0;
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -168,12 +172,13 @@ body {
   background: linear-gradient(90deg, #ff1e8a 0%, #00d4ff 60%, transparent 100%);
 }
 
-/* Individual Project Cards */
+/* Sharp Individual Project Cards */
 .project-card {
   background: rgba(18, 12, 28, 0.94);
   border: 1.5px solid rgba(255, 30, 138, 0.45);
   border-top: 4px solid #00d4ff;
-  border-radius: 18px;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
   padding: 26px 28px;
   box-shadow: 
     -6px 6px 0px rgba(0, 212, 255, 0.5),
@@ -196,12 +201,12 @@ body {
   text-shadow: 0 0 8px rgba(0, 212, 255, 0.7);
 }
 
-/* Image Carousel Showcase */
+/* Sharp Image Carousel Showcase */
 .carousel {
   position: relative;
   background: #0b0712;
   border: 2px solid #2b1840;
-  border-radius: 14px;
+  border-radius: 0;
   overflow: hidden;
   margin-bottom: 18px;
 }
@@ -226,14 +231,15 @@ body {
   display: block;
 }
 
+/* Sharp Square Carousel Buttons */
 .carousel-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background: rgba(18, 12, 28, 0.88);
+  border-radius: 0;
+  background: rgba(18, 12, 28, 0.92);
   border: 1.5px solid #00d4ff;
   color: #00d4ff;
   font-size: 1rem;
@@ -270,10 +276,11 @@ body {
   border-top: 1px solid rgba(255, 30, 138, 0.25);
 }
 
+/* Sharp Square Pagination Dots */
 .carousel-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
   background: #4a3563;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -292,19 +299,20 @@ body {
   margin-bottom: 20px;
 }
 
-/* Visit Project Pill Button */
+/* Sharp Angled Visit Project Button */
 .visit-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 22px;
-  border-radius: 999px;
+  padding: 11px 24px;
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   background: linear-gradient(90deg, #ff1e8a 0%, #b8005c 100%);
   border: 1.5px solid #9eff00;
   color: #ffffff;
   font-size: 0.85rem;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   text-decoration: none;
   box-shadow: 3px 3px 0px #9eff00, 0 0 15px rgba(255, 30, 138, 0.45);
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
@@ -330,3 +338,4 @@ body {
     height: 230px;
   }
 }
+
