@@ -3,44 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Coding Portfolio</title>
+  <title>My Projects — Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="portfolio-layout">
+    
+    <!-- Left Sticky Profile Sidebar -->
+    <aside class="profile-card">
+      <div class="avatar-ring">
+        <!-- Replace with your own logo or avatar image -->
+        <div class="avatar-placeholder">✖</div>
+      </div>
 
-  <header>
-    <div class="container">
-      <h1>./My_Coding_Portfolio</h1>
-      <p class="subtitle">PROG 102 // Software Development &amp; Version Control</p>
-    </div>
-  </header>
+      <h1 class="profile-name">Your Name<br>Here</h1>
 
-  <main class="container">
-    <section>
-      <h2>&gt; About Me</h2>
-      <p>Hello! I am a student in <strong>PROG 102</strong> learning version control with Git, GitHub, and web development fundamentals.</p>
-    </section>
+      <div class="info-list">
+        <div class="info-pill">
+          <span class="info-label">MAJOR</span>
+          <span class="info-value">Computer Science</span>
+        </div>
+        <div class="info-pill">
+          <span class="info-label">SCHOOL</span>
+          <span class="info-value">Columbia College Chicago</span>
+        </div>
+        <div class="info-pill">
+          <span class="info-label">YEAR</span>
+          <span class="info-value">Senior — Spring 2026</span>
+        </div>
+        <div class="info-pill">
+          <span class="info-label">EMAIL</span>
+          <span class="info-value">yourname@colum.edu</span>
+        </div>
+      </div>
 
-    <section>
-      <h2>&gt; Featured Project</h2>
-      <p>Here is a screenshot of a recent project I worked on:</p>
-      <img src="screenshot.png" alt="Project Screenshot" class="project-img">
-    </section>
+      <div class="class-badge">
+        <span class="class-label">CURRENT CLASS</span>
+        <span class="class-title">PROG-102: Code</span>
+      </div>
+    </aside>
 
-    <section>
-      <h2>&gt; Skills &amp; Tools</h2>
-      <ul>
-        <li>Git &amp; GitHub Version Control</li>
-        <li>HTML5 &amp; CSS3</li>
-        <li>Markdown Documentation</li>
-      </ul>
-    </section>
+    <!-- Right Projects Feed -->
+    <main class="projects-column">
+      <div class="section-header">
+        <h2>MY PROJECTS</h2>
+        <div class="header-line"></div>
+      </div>
 
-    <section>
-      <h2>&gt; Connect</h2>
-      <p>Find my repositories on <a href="https://github.com" target="_blank">GitHub</a>.</p>
-    </section>
-  </main>
+      <!-- Project 01 -->
+      <article class="project-card">
+        <h3 class="project-title"><span class="project-num">01</span> Random Number Generator</h3>
 
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <!-- Add or replace screenshots for Project 01 -->
+            <img src="project1-slide1.png" alt="Project 1 Screenshot 1" class="carousel-slide active">
+            <img src="project1-slide2.png" alt="Project 1 Screenshot 2" class="carousel-slide">
+            <img src="project1-slide3.png" alt="Project 1 Screenshot 3" class="carousel-slide">
+          </div>
+          <button class="carousel-btn prev" aria-label="Previous slide">←</button>
+          <button class="carousel-btn next" aria-label="Next slide">→</button>
+          <div class="carousel-dots"></div>
+        </div>
+
+        <p class="project-desc">
+          This project is an interactive browser application built with HTML, CSS, and vanilla JavaScript featuring custom dynamic styling, responsive user controls, and real-time output generation.
+        </p>
+
+        <a href="#" target="_blank" rel="noopener" class="visit-btn">
+          <span>↗</span> VISIT PROJECT
+        </a>
+      </article>
+
+      <!-- Project 02 -->
+      <article class="project-card">
+        <h3 class="project-title"><span class="project-num">02</span> Las Vegas Desert Weather</h3>
+
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <img src="project2-slide1.png" alt="Project 2 Screenshot 1" class="carousel-slide active">
+            <img src="project2-slide2.png" alt="Project 2 Screenshot 2" class="carousel-slide">
+          </div>
+          <button class="carousel-btn prev" aria-label="Previous slide">←</button>
+          <button class="carousel-btn next" aria-label="Next slide">→</button>
+          <div class="carousel-dots"></div>
+        </div>
+
+        <p class="project-desc">
+          An interactive Mojave Desert climate visualization built with Chart.js, displaying monthly average highs and lows with a live Fahrenheit-to-Celsius unit converter.
+        </p>
+
+        <a href="#" target="_blank" rel="noopener" class="visit-btn">
+          <span>↗</span> VISIT PROJECT
+        </a>
+      </article>
+
+      <!-- Project 03 -->
+      <article class="project-card">
+        <h3 class="project-title"><span class="project-num">03</span> Beyond the Storm: Puerto Rico</h3>
+
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <img src="project3-slide1.png" alt="Project 3 Screenshot 1" class="carousel-slide active">
+            <img src="project3-slide2.png" alt="Project 3 Screenshot 2" class="carousel-slide">
+          </div>
+          <button class="carousel-btn prev" aria-label="Previous slide">←</button>
+          <button class="carousel-btn next" aria-label="Next slide">→</button>
+          <div class="carousel-dots"></div>
+        </div>
+
+        <p class="project-desc">
+          An interactive research and storytelling project documenting Hurricane Maria's humanitarian and infrastructural impact on Puerto Rico through tabbed research explorers, a timeline slider, and a knowledge check quiz.
+        </p>
+
+        <a href="#" target="_blank" rel="noopener" class="visit-btn">
+          <span>↗</span> VISIT PROJECT
+        </a>
+      </article>
+
+    </main>
+  </div>
 </body>
 </html>
