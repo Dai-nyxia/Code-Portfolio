@@ -7,28 +7,29 @@
 
 body {
   min-height: 100vh;
-  background-color: #06050c;
-  /* Cyberpunk neon grid + Jinx Shimmer & Night City radial glow */
+  background-color: #070b09;
+  /* Zaun Undercity toxic chem-smog & Shimmer glow over industrial grid */
   background-image: 
-    linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 30, 138, 0.05) 1px, transparent 1px),
-    radial-gradient(circle at 12% 18%, rgba(0, 243, 255, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 88% 80%, rgba(255, 30, 138, 0.16) 0%, transparent 45%);
-  background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
-  color: #f3e8ff;
+    linear-gradient(rgba(158, 255, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(158, 255, 0, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 15% 18%, rgba(158, 255, 0, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 85% 82%, rgba(255, 30, 138, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(16, 46, 32, 0.35) 0%, transparent 75%);
+  background-size: 34px 34px, 34px 34px, 100% 100%, 100% 100%, 100% 100%;
+  color: #e6f5ec;
   padding: 45px 24px;
   position: relative;
 }
 
-/* Subtle Cyberpunk CRT scanline overlay */
+/* Gritty Undercity CRT & industrial scanline overlay */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   background: repeating-linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.18) 0px,
-    rgba(0, 0, 0, 0.18) 1px,
+    rgba(0, 0, 0, 0.22) 0px,
+    rgba(0, 0, 0, 0.22) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -46,35 +47,35 @@ body::after {
   align-items: start;
 }
 
-/* Left Sticky Profile Card — Cyberpunk HUD + Jinx Graffiti Edge */
+/* Left Sticky Profile Card — Zaun Chem-Tank & Scrap Metal Frame */
 .profile-card {
   position: sticky;
   top: 36px;
-  background: rgba(13, 10, 24, 0.95);
-  border: 2px solid #00f3ff;
-  border-top: 5px solid #fcee09; /* Cyberpunk Yellow top bar */
+  background: rgba(12, 18, 15, 0.96);
+  border: 2px solid #9eff00; /* Toxic Zaun Chem-Green */
+  border-top: 5px solid #ff1e8a; /* Shimmer Vial Magenta */
   border-radius: 0;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
   padding: 28px 22px;
   text-align: center;
   box-shadow: 
-    -5px 5px 0px rgba(255, 30, 138, 0.75),
-    0 0 25px rgba(0, 243, 255, 0.18);
+    -5px 5px 0px rgba(255, 30, 138, 0.7),
+    0 0 28px rgba(158, 255, 0, 0.16);
 }
 
-/* Sharp Angled Avatar Frame */
+/* Sharp Angled Chem-Tech Avatar Frame */
 .avatar-ring {
   width: 96px;
   height: 96px;
   margin: 0 auto 16px auto;
   border-radius: 0;
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  border: 3px solid #fcee09;
-  box-shadow: 0 0 18px rgba(255, 30, 138, 0.7), inset 0 0 12px rgba(0, 243, 255, 0.5);
+  border: 3px solid #9eff00;
+  box-shadow: 0 0 18px rgba(158, 255, 0, 0.65), inset 0 0 12px rgba(255, 30, 138, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #090612;
+  background: #080d0a;
   overflow: hidden;
 }
 
@@ -87,8 +88,8 @@ body::after {
 .avatar-placeholder {
   font-size: 2.2rem;
   font-weight: 900;
-  color: #00f3ff;
-  text-shadow: -2px 2px 0px #ff1e8a, 0 0 12px #00f3ff;
+  color: #9eff00;
+  text-shadow: -2px 2px 0px #ff1e8a, 0 0 12px #9eff00;
 }
 
 .profile-name {
@@ -98,11 +99,11 @@ body::after {
   line-height: 1.2;
   color: #ffffff;
   text-transform: uppercase;
-  text-shadow: -2px 2px 0px #ff1e8a, 2px -1px 0px #00f3ff;
+  text-shadow: -2px 2px 0px #ff1e8a, 2px -1px 0px #9eff00;
   margin-bottom: 22px;
 }
 
-/* Sharp Stacked Cyber-Terminal Info Boxes */
+/* Sharp Stacked Undercity Stencil Info Boxes */
 .info-list {
   display: flex;
   flex-direction: column;
@@ -111,8 +112,8 @@ body::after {
 }
 
 .info-pill {
-  background: rgba(8, 6, 16, 0.94);
-  border: 1px solid rgba(0, 243, 255, 0.35);
+  background: rgba(7, 11, 9, 0.95);
+  border: 1px dashed rgba(158, 255, 0, 0.45);
   border-left: 3px solid #ff1e8a;
   border-radius: 0;
   padding: 9px 12px;
@@ -126,7 +127,7 @@ body::after {
   font-family: Monaco, "Courier New", monospace;
   font-size: 0.72rem;
   font-weight: bold;
-  color: #fcee09; /* Cyber Yellow data tag */
+  color: #9eff00;
   letter-spacing: 0.8px;
   flex-shrink: 0;
 }
@@ -134,21 +135,21 @@ body::after {
 .info-value {
   font-family: Monaco, "Courier New", monospace;
   font-size: 0.82rem;
-  color: #e0f7fa;
+  color: #d9f2e3;
   word-break: break-word;
 }
 
-/* Highlighted Current Class Box */
+/* Highlighted Shimmer-Infused Current Class Box */
 .class-badge {
-  background: linear-gradient(135deg, rgba(252, 238, 9, 0.12) 0%, rgba(255, 30, 138, 0.18) 100%);
-  border: 1.5px solid #00f3ff;
-  border-left: 4px solid #fcee09;
+  background: linear-gradient(135deg, rgba(158, 255, 0, 0.14) 0%, rgba(255, 30, 138, 0.2) 100%);
+  border: 1.5px solid #ff1e8a;
+  border-left: 4px solid #9eff00;
   border-radius: 0;
   padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 3px;
-  box-shadow: 0 0 14px rgba(0, 243, 255, 0.22);
+  box-shadow: 0 0 16px rgba(255, 30, 138, 0.25);
 }
 
 .class-label {
@@ -156,14 +157,14 @@ body::after {
   font-size: 0.72rem;
   font-weight: bold;
   letter-spacing: 1px;
-  color: #00f3ff;
+  color: #ff6eb4;
 }
 
 .class-title {
   font-size: 0.98rem;
   font-weight: 800;
-  color: #fcee09;
-  text-shadow: 0 0 8px rgba(252, 238, 9, 0.45);
+  color: #9eff00;
+  text-shadow: 0 0 10px rgba(158, 255, 0, 0.55);
 }
 
 /* Right Projects Column */
@@ -182,30 +183,30 @@ body::after {
 
 .section-header h2 {
   font-family: "Impact", "Arial Black", "Trebuchet MS", sans-serif;
-  font-size: 1.6rem;
+  font-size: 1.65rem;
   letter-spacing: 2.5px;
-  color: #fcee09;
-  text-shadow: -2px 2px 0px #ff1e8a, 0 0 14px rgba(252, 238, 9, 0.5);
+  color: #9eff00;
+  text-shadow: -2px 2px 0px #ff1e8a, 0 0 14px rgba(158, 255, 0, 0.55);
   white-space: nowrap;
 }
 
 .header-line {
   flex: 1;
   height: 2px;
-  background: linear-gradient(90deg, #fcee09 0%, #ff1e8a 45%, #00f3ff 85%, transparent 100%);
+  background: linear-gradient(90deg, #9eff00 0%, #ff1e8a 50%, #00d4ff 85%, transparent 100%);
 }
 
-/* Sharp Individual Project Cards */
+/* Sharp Individual Zaunite Project Cards */
 .project-card {
-  background: rgba(13, 10, 24, 0.95);
-  border: 1.5px solid rgba(0, 243, 255, 0.45);
+  background: rgba(12, 18, 15, 0.96);
+  border: 1.5px solid rgba(158, 255, 0, 0.4);
   border-top: 4px solid #ff1e8a;
   border-radius: 0;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
   padding: 26px 28px;
   box-shadow: 
-    -6px 6px 0px rgba(0, 243, 255, 0.55),
-    0 16px 40px rgba(0, 0, 0, 0.8);
+    -6px 6px 0px rgba(158, 255, 0, 0.45),
+    0 16px 40px rgba(0, 0, 0, 0.85);
 }
 
 .project-title {
@@ -221,20 +222,20 @@ body::after {
 
 .project-num {
   font-family: Monaco, "Courier New", monospace;
-  color: #fcee09;
-  background: rgba(252, 238, 9, 0.12);
-  border: 1px solid rgba(252, 238, 9, 0.5);
+  color: #9eff00;
+  background: rgba(158, 255, 0, 0.12);
+  border: 1px solid rgba(158, 255, 0, 0.55);
   padding: 2px 8px;
   font-size: 0.95rem;
-  text-shadow: 0 0 8px rgba(252, 238, 9, 0.6);
+  text-shadow: 0 0 8px rgba(158, 255, 0, 0.65);
 }
 
 /* Sharp Image Carousel Showcase */
 .carousel {
   position: relative;
-  background: #080610;
-  border: 2px solid #262247;
-  border-left: 3px solid #00f3ff;
+  background: #070b09;
+  border: 2px solid #22362a;
+  border-left: 3px solid #9eff00;
   border-radius: 0;
   overflow: hidden;
   margin-bottom: 18px;
@@ -268,9 +269,9 @@ body::after {
   width: 36px;
   height: 36px;
   border-radius: 0;
-  background: rgba(13, 10, 24, 0.92);
-  border: 1.5px solid #fcee09;
-  color: #fcee09;
+  background: rgba(12, 18, 15, 0.92);
+  border: 1.5px solid #9eff00;
+  color: #9eff00;
   font-family: Monaco, "Courier New", monospace;
   font-size: 1rem;
   font-weight: bold;
@@ -278,7 +279,7 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 12px rgba(252, 238, 9, 0.35);
+  box-shadow: 0 0 12px rgba(158, 255, 0, 0.4);
   transition: all 0.15s ease;
 }
 
@@ -302,8 +303,8 @@ body::after {
   justify-content: center;
   gap: 8px;
   padding: 10px 0;
-  background: rgba(8, 6, 16, 0.96);
-  border-top: 1px solid rgba(0, 243, 255, 0.25);
+  background: rgba(7, 11, 9, 0.96);
+  border-top: 1px solid rgba(158, 255, 0, 0.25);
 }
 
 /* Sharp Square Pagination Dots */
@@ -311,25 +312,25 @@ body::after {
   width: 9px;
   height: 9px;
   border-radius: 0;
-  background: #35305c;
+  background: #2b4234;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .carousel-dot.active {
-  background: #00f3ff;
-  box-shadow: 0 0 8px #00f3ff;
+  background: #ff1e8a;
+  box-shadow: 0 0 8px #ff1e8a;
   transform: scale(1.25);
 }
 
 .project-desc {
   font-size: 0.95rem;
   line-height: 1.6;
-  color: #dcd6f7;
+  color: #cfe3d7;
   margin-bottom: 20px;
 }
 
-/* Sharp Angled Cyberpunk x Jinx Visit Project Button */
+/* Sharp Angled Shimmer & Chem-Green Visit Project Button */
 .visit-btn {
   display: inline-flex;
   align-items: center;
@@ -338,21 +339,21 @@ body::after {
   border-radius: 0;
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   background: linear-gradient(90deg, #ff1e8a 0%, #9b004f 100%);
-  border: 1.5px solid #fcee09;
+  border: 1.5px solid #9eff00;
   color: #ffffff;
   font-family: Monaco, "Courier New", monospace;
   font-size: 0.85rem;
   font-weight: bold;
   letter-spacing: 1.5px;
   text-decoration: none;
-  box-shadow: 3px 3px 0px #fcee09, 0 0 16px rgba(255, 30, 138, 0.5);
+  box-shadow: 3px 3px 0px #9eff00, 0 0 16px rgba(255, 30, 138, 0.5);
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 .visit-btn:hover {
   filter: brightness(1.12);
   transform: translateY(-2px);
-  box-shadow: -3px 3px 0px #00f3ff, 0 0 24px rgba(255, 30, 138, 0.85);
+  box-shadow: -3px 3px 0px #00d4ff, 0 0 24px rgba(158, 255, 0, 0.75);
 }
 
 /* Responsive Mobile Stacking */
