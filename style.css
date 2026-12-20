@@ -7,13 +7,33 @@
 
 body {
   min-height: 100vh;
-  background-color: #09060f;
+  background-color: #06050c;
+  /* Cyberpunk neon grid + Jinx Shimmer & Night City radial glow */
   background-image: 
-    radial-gradient(circle at 12% 18%, rgba(0, 212, 255, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 88% 80%, rgba(255, 30, 138, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 50% 50%, rgba(158, 255, 0, 0.04) 0%, transparent 60%);
+    linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 30, 138, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 12% 18%, rgba(0, 243, 255, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 88% 80%, rgba(255, 30, 138, 0.16) 0%, transparent 45%);
+  background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
   color: #f3e8ff;
   padding: 45px 24px;
+  position: relative;
+}
+
+/* Subtle Cyberpunk CRT scanline overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0px,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 999;
 }
 
 /* Two-Column Portfolio Grid */
@@ -26,35 +46,35 @@ body {
   align-items: start;
 }
 
-/* Left Sticky Profile Card — Sharp & Angled */
+/* Left Sticky Profile Card — Cyberpunk HUD + Jinx Graffiti Edge */
 .profile-card {
   position: sticky;
   top: 36px;
-  background: rgba(18, 12, 28, 0.94);
-  border: 2px solid #00d4ff;
-  border-top: 5px solid #ff1e8a;
+  background: rgba(13, 10, 24, 0.95);
+  border: 2px solid #00f3ff;
+  border-top: 5px solid #fcee09; /* Cyberpunk Yellow top bar */
   border-radius: 0;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
   padding: 28px 22px;
   text-align: center;
   box-shadow: 
-    -5px 5px 0px rgba(255, 30, 138, 0.65),
-    0 16px 40px rgba(0, 0, 0, 0.75);
+    -5px 5px 0px rgba(255, 30, 138, 0.75),
+    0 0 25px rgba(0, 243, 255, 0.18);
 }
 
-/* Sharp Hexagon / Diamond-Cut Avatar Frame */
+/* Sharp Angled Avatar Frame */
 .avatar-ring {
   width: 96px;
   height: 96px;
   margin: 0 auto 16px auto;
   border-radius: 0;
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  border: 3px solid #ff1e8a;
-  box-shadow: 0 0 18px rgba(255, 30, 138, 0.6), inset 0 0 12px rgba(0, 212, 255, 0.5);
+  border: 3px solid #fcee09;
+  box-shadow: 0 0 18px rgba(255, 30, 138, 0.7), inset 0 0 12px rgba(0, 243, 255, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #0d0816;
+  background: #090612;
   overflow: hidden;
 }
 
@@ -67,22 +87,22 @@ body {
 .avatar-placeholder {
   font-size: 2.2rem;
   font-weight: 900;
-  color: #00d4ff;
-  text-shadow: -2px 2px 0px #ff1e8a, 0 0 12px #00d4ff;
+  color: #00f3ff;
+  text-shadow: -2px 2px 0px #ff1e8a, 0 0 12px #00f3ff;
 }
 
 .profile-name {
   font-family: "Impact", "Arial Black", "Trebuchet MS", sans-serif;
   font-size: 1.55rem;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   line-height: 1.2;
   color: #ffffff;
   text-transform: uppercase;
-  text-shadow: -2px 2px 0px #ff1e8a;
+  text-shadow: -2px 2px 0px #ff1e8a, 2px -1px 0px #00f3ff;
   margin-bottom: 22px;
 }
 
-/* Sharp Stacked Info Boxes */
+/* Sharp Stacked Cyber-Terminal Info Boxes */
 .info-list {
   display: flex;
   flex-direction: column;
@@ -91,8 +111,8 @@ body {
 }
 
 .info-pill {
-  background: rgba(11, 7, 18, 0.9);
-  border: 1px solid rgba(0, 212, 255, 0.35);
+  background: rgba(8, 6, 16, 0.94);
+  border: 1px solid rgba(0, 243, 255, 0.35);
   border-left: 3px solid #ff1e8a;
   border-radius: 0;
   padding: 9px 12px;
@@ -106,27 +126,29 @@ body {
   font-family: Monaco, "Courier New", monospace;
   font-size: 0.72rem;
   font-weight: bold;
-  color: #ff1e8a;
+  color: #fcee09; /* Cyber Yellow data tag */
   letter-spacing: 0.8px;
   flex-shrink: 0;
 }
 
 .info-value {
-  font-size: 0.85rem;
-  color: #e9d8fd;
+  font-family: Monaco, "Courier New", monospace;
+  font-size: 0.82rem;
+  color: #e0f7fa;
   word-break: break-word;
 }
 
-/* Sharp Highlighted Current Class Box */
+/* Highlighted Current Class Box */
 .class-badge {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.16) 0%, rgba(255, 30, 138, 0.16) 100%);
-  border: 1.5px solid #9eff00;
+  background: linear-gradient(135deg, rgba(252, 238, 9, 0.12) 0%, rgba(255, 30, 138, 0.18) 100%);
+  border: 1.5px solid #00f3ff;
+  border-left: 4px solid #fcee09;
   border-radius: 0;
   padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 3px;
-  box-shadow: 0 0 14px rgba(158, 255, 0, 0.2);
+  box-shadow: 0 0 14px rgba(0, 243, 255, 0.22);
 }
 
 .class-label {
@@ -134,13 +156,14 @@ body {
   font-size: 0.72rem;
   font-weight: bold;
   letter-spacing: 1px;
-  color: #9eff00;
+  color: #00f3ff;
 }
 
 .class-title {
   font-size: 0.98rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #fcee09;
+  text-shadow: 0 0 8px rgba(252, 238, 9, 0.45);
 }
 
 /* Right Projects Column */
@@ -159,35 +182,36 @@ body {
 
 .section-header h2 {
   font-family: "Impact", "Arial Black", "Trebuchet MS", sans-serif;
-  font-size: 1.55rem;
-  letter-spacing: 2px;
-  color: #00d4ff;
-  text-shadow: -2px 2px 0px #ff1e8a, 0 0 12px rgba(0, 212, 255, 0.5);
+  font-size: 1.6rem;
+  letter-spacing: 2.5px;
+  color: #fcee09;
+  text-shadow: -2px 2px 0px #ff1e8a, 0 0 14px rgba(252, 238, 9, 0.5);
   white-space: nowrap;
 }
 
 .header-line {
   flex: 1;
   height: 2px;
-  background: linear-gradient(90deg, #ff1e8a 0%, #00d4ff 60%, transparent 100%);
+  background: linear-gradient(90deg, #fcee09 0%, #ff1e8a 45%, #00f3ff 85%, transparent 100%);
 }
 
 /* Sharp Individual Project Cards */
 .project-card {
-  background: rgba(18, 12, 28, 0.94);
-  border: 1.5px solid rgba(255, 30, 138, 0.45);
-  border-top: 4px solid #00d4ff;
+  background: rgba(13, 10, 24, 0.95);
+  border: 1.5px solid rgba(0, 243, 255, 0.45);
+  border-top: 4px solid #ff1e8a;
   border-radius: 0;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
   padding: 26px 28px;
   box-shadow: 
-    -6px 6px 0px rgba(0, 212, 255, 0.5),
-    0 16px 40px rgba(0, 0, 0, 0.75);
+    -6px 6px 0px rgba(0, 243, 255, 0.55),
+    0 16px 40px rgba(0, 0, 0, 0.8);
 }
 
 .project-title {
   font-size: 1.25rem;
   font-weight: 800;
+  letter-spacing: 0.5px;
   color: #ffffff;
   margin-bottom: 18px;
   display: flex;
@@ -197,15 +221,20 @@ body {
 
 .project-num {
   font-family: Monaco, "Courier New", monospace;
-  color: #00d4ff;
-  text-shadow: 0 0 8px rgba(0, 212, 255, 0.7);
+  color: #fcee09;
+  background: rgba(252, 238, 9, 0.12);
+  border: 1px solid rgba(252, 238, 9, 0.5);
+  padding: 2px 8px;
+  font-size: 0.95rem;
+  text-shadow: 0 0 8px rgba(252, 238, 9, 0.6);
 }
 
 /* Sharp Image Carousel Showcase */
 .carousel {
   position: relative;
-  background: #0b0712;
-  border: 2px solid #2b1840;
+  background: #080610;
+  border: 2px solid #262247;
+  border-left: 3px solid #00f3ff;
   border-radius: 0;
   overflow: hidden;
   margin-bottom: 18px;
@@ -239,16 +268,17 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 0;
-  background: rgba(18, 12, 28, 0.92);
-  border: 1.5px solid #00d4ff;
-  color: #00d4ff;
+  background: rgba(13, 10, 24, 0.92);
+  border: 1.5px solid #fcee09;
+  color: #fcee09;
+  font-family: Monaco, "Courier New", monospace;
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 12px rgba(252, 238, 9, 0.35);
   transition: all 0.15s ease;
 }
 
@@ -256,7 +286,7 @@ body {
   background: #ff1e8a;
   border-color: #ffffff;
   color: #ffffff;
-  box-shadow: 0 0 16px rgba(255, 30, 138, 0.8);
+  box-shadow: 0 0 18px rgba(255, 30, 138, 0.85);
 }
 
 .carousel-btn.prev {
@@ -272,8 +302,8 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 10px 0;
-  background: rgba(11, 7, 18, 0.95);
-  border-top: 1px solid rgba(255, 30, 138, 0.25);
+  background: rgba(8, 6, 16, 0.96);
+  border-top: 1px solid rgba(0, 243, 255, 0.25);
 }
 
 /* Sharp Square Pagination Dots */
@@ -281,25 +311,25 @@ body {
   width: 9px;
   height: 9px;
   border-radius: 0;
-  background: #4a3563;
+  background: #35305c;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .carousel-dot.active {
-  background: #ff1e8a;
-  box-shadow: 0 0 8px #ff1e8a;
+  background: #00f3ff;
+  box-shadow: 0 0 8px #00f3ff;
   transform: scale(1.25);
 }
 
 .project-desc {
   font-size: 0.95rem;
   line-height: 1.6;
-  color: #dcd0eb;
+  color: #dcd6f7;
   margin-bottom: 20px;
 }
 
-/* Sharp Angled Visit Project Button */
+/* Sharp Angled Cyberpunk x Jinx Visit Project Button */
 .visit-btn {
   display: inline-flex;
   align-items: center;
@@ -307,21 +337,22 @@ body {
   padding: 11px 24px;
   border-radius: 0;
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  background: linear-gradient(90deg, #ff1e8a 0%, #b8005c 100%);
-  border: 1.5px solid #9eff00;
+  background: linear-gradient(90deg, #ff1e8a 0%, #9b004f 100%);
+  border: 1.5px solid #fcee09;
   color: #ffffff;
+  font-family: Monaco, "Courier New", monospace;
   font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 1.2px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
   text-decoration: none;
-  box-shadow: 3px 3px 0px #9eff00, 0 0 15px rgba(255, 30, 138, 0.45);
+  box-shadow: 3px 3px 0px #fcee09, 0 0 16px rgba(255, 30, 138, 0.5);
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 .visit-btn:hover {
   filter: brightness(1.12);
   transform: translateY(-2px);
-  box-shadow: -3px 3px 0px #00d4ff, 0 0 22px rgba(255, 30, 138, 0.75);
+  box-shadow: -3px 3px 0px #00f3ff, 0 0 24px rgba(255, 30, 138, 0.85);
 }
 
 /* Responsive Mobile Stacking */
